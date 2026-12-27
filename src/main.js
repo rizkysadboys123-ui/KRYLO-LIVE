@@ -1,3 +1,4 @@
+import { initAuth } from "./auth-ui.js";
 
 const app = document.querySelector("#app");
 
@@ -176,3 +177,8 @@ function startConversation() {
 $("start").addEventListener("click", startConversation);
 $("stop").addEventListener("click", stopConversation);
 
+initAuth(() => {
+  console.log("KRYLO LIVE: pengguna berhasil login.");
+}).catch(error => {
+  console.error("KRYLO AUTH:", error);
+});

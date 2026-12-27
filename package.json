@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@google/genai": "^3.7.0",
+    "@supabase/supabase-js": "^2.121.0",
     "openai": "^7.82.1"
   },
   "devDependencies": {
