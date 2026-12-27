@@ -6,6 +6,9 @@ export async function initAuth(onAuthenticated) {
   const style = document.createElement("style");
   style.textContent = `
     .auth-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
       min-height:100vh; display:grid; place-items:center;
       padding:20px; background:#080b14; color:#f4f6ff;
       font-family:Inter,sans-serif;
@@ -33,12 +36,22 @@ export async function initAuth(onAuthenticated) {
   `;
   document.head.appendChild(style);
 
-  const session = await getSession();
-
   if (session) {
-    onAuthenticated(session);
-    return;
-  }
+  onAuthenticated(session);
+  return;
+}let session = null;
+let sessionError = "";
+
+try {
+  session = await getSession();
+} catch (error) {
+  sessionError = error.message || "Gagal memeriksa sesi Supabase.";
+}
+
+if (session) {
+  onAuthenticated(session);
+  return;
+}
 
   const overlay = document.createElement("div");
   overlay.innerHTML = `
@@ -66,6 +79,10 @@ export async function initAuth(onAuthenticated) {
 
   const form = document.querySelector("#auth-form");
   const message = document.querySelector("#auth-message");
+ if (sessionError) {
+  message.textContent = "Info Supabase: " + sessionError;
+  message.className = "auth-error";
+}
 
   document.querySelector("#auth-switch").onclick = () => {
     mode = mode === "login" ? "register" : "login";
