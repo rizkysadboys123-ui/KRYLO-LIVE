@@ -1,4 +1,6 @@
 import { initAuth } from "./auth-ui.js";
+import { getSession } from "./auth.js";
+import { startLive } from "./liveClient.js";
 
 const app = document.querySelector("#app");
 
@@ -66,15 +68,17 @@ button{font:inherit}
     <h3>LIVE TRANSCRIPT</h3>
     <div class="messages" id="messages"><div class="empty">Percakapan akan muncul di sini.</div></div>
   </section>
-  <div class="note">Mikrofon hanya aktif setelah tombol mulai ditekan.<br>Respons saat ini masih berupa demo lokal.</div>
+  <div class="note">Mikrofon hanya aktif setelah tombol mulai ditekan.<br>KRYLO LIVE menggunakan koneksi suara real-time.</div>
+  <audio id="remoteAudio" autoplay playsinline></audio>
 </main>
 </div>`;
 
-const $ = id => document.getElementById(id);
-const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-let recognition = null;
+const $ = id => document.getElementById(id);
+
 let active = false;
+let liveSession = null;
+let currentAIMessage = null;
 
 function setStatus(text, connected = false) {
   $("status").innerHTML =
@@ -84,32 +88,27 @@ function setStatus(text, connected = false) {
 function addMessage(role, text) {
   const box = $("messages");
   if (box.querySelector(".empty")) box.innerHTML = "";
+
   const item = document.createElement("div");
   item.className = "msg";
+
   const title = document.createElement("b");
   title.textContent = role + ": ";
+
   item.append(title, document.createTextNode(text));
   box.appendChild(item);
   box.scrollTop = box.scrollHeight;
-}
-
-function speak(text) {
-  if (!("speechSynthesis" in window)) {
-    $("state").textContent = "Fitur suara tidak didukung browser.";
-    return;
-  }
-
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = "id-ID";
-  utterance.rate = 1;
-  window.speechSynthesis.speak(utterance);
+  return item;
 }
 
 function stopConversation() {
   active = false;
-  try { recognition?.stop(); } catch {}
-  window.speechSynthesis?.cancel();
+
+  const session = liveSession;
+  liveSession = null;
+
+  if (session) session.stop();
+
   $("orb").classList.remove("active");
   $("state").textContent = "Percakapan berakhir.";
   $("start").disabled = false;
@@ -117,60 +116,63 @@ function stopConversation() {
   setStatus("Terputus");
 }
 
-function startConversation() {
+async function startConversation() {
   if (active) return;
 
-  if (!SpeechRecognition) {
-    $("state").textContent =
-      "Browser belum mendukung Speech Recognition. Coba Chrome.";
-    setStatus("Tidak didukung");
-    return;
-  }
-
-  recognition = new SpeechRecognition();
-  recognition.lang = "id-ID";
-  recognition.continuous = false;
-  recognition.interimResults = false;
-
-  recognition.onstart = () => {
-    active = true;
-    $("orb").classList.add("active");
-    $("state").textContent = "KRYLO sedang mendengarkan...";
-    $("start").disabled = true;
-    $("stop").disabled = false;
-    setStatus("Mendengarkan", true);
-  };
-
-  recognition.onresult = event => {
-    const message = event.results[event.results.length - 1][0].transcript;
-    addMessage("Kamu", message);
-
-    const reply = "Aku mendengar: " + message;
-    addMessage("KRYLO", reply);
-    $("state").textContent = "KRYLO sedang berbicara...";
-    speak(reply);
-  };
-
-  recognition.onerror = event => {
-    $("state").textContent = "Mikrofon: " + event.error;
-    setStatus("Gangguan mikrofon");
-  };
-
-  recognition.onend = () => {
-    if (!active) return;
-    active = false;
-    $("orb").classList.remove("active");
-    $("start").disabled = false;
-    $("stop").disabled = true;
-    $("state").textContent = "Tes suara selesai. Tekan mulai untuk mencoba lagi.";
-    setStatus("Siap");
-  };
+  $("start").disabled = true;
+  $("stop").disabled = false;
+  $("state").textContent = "Memulai KRYLO LIVE...";
+  setStatus("Menghubungkan");
 
   try {
-    recognition.start();
+    const session = await getSession();
+
+    if (!session?.access_token) {
+      throw new Error("Silakan login terlebih dahulu.");
+    }
+
+    currentAIMessage = null;
+
+    const live = await startLive({
+      audioElement: $("remoteAudio"),
+
+      onStatus: text => {
+        $("state").textContent = text;
+
+        const connected = text.toLowerCase().includes("terhubung");
+        setStatus(text, connected);
+
+        if (connected) {
+          active = true;
+          $("orb").classList.add("active");
+        }
+      },
+
+      onText: text => {
+        if (!currentAIMessage) {
+          currentAIMessage = addMessage("KRYLO", "");
+        }
+
+        currentAIMessage.appendChild(document.createTextNode(text));
+
+        const box = $("messages");
+        box.scrollTop = box.scrollHeight;
+      }
+    });
+
+    liveSession = live;
+    active = true;
+    $("orb").classList.add("active");
+
   } catch (error) {
-    $("state").textContent = "Gagal memulai: " + error.message;
-    setStatus("Gagal");
+    active = false;
+    liveSession = null;
+
+    $("orb").classList.remove("active");
+    $("state").textContent = error.message || "Gagal memulai percakapan.";
+    $("start").disabled = false;
+    $("stop").disabled = true;
+    setStatus("Gangguan");
   }
 }
 

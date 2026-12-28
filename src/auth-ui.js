@@ -36,10 +36,7 @@ export async function initAuth(onAuthenticated) {
   `;
   document.head.appendChild(style);
 
-  if (session) {
-  onAuthenticated(session);
-  return;
-}let session = null;
+  let session = null;
 let sessionError = "";
 
 try {

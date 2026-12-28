@@ -5,9 +5,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b14">
   <title>KRYLO LIVE — AI Voice</title>
+
+  <style>
+    #debug-error {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+      padding: 24px;
+      overflow: auto;
+      background: #080b14;
+      color: #ff8795;
+      font: 14px monospace;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+    #debug-error h2 {
+      color: white;
+    }
+  </style>
 </head>
 <body>
   <div id="app"></div>
+  <div id="debug-error">
+    <h2>KRYLO LIVE — JavaScript Error</h2>
+    <pre id="debug-message"></pre>
+  </div>
+
+  <script>
+    function showError(message) {
+      const box = document.getElementById("debug-error");
+      const output = document.getElementById("debug-message");
+      box.style.display = "block";
+      output.textContent += message + "\n\n";
+    }
+
+    window.addEventListener("error", function(event) {
+      showError(
+        "ERROR: " + (event.message || "Script gagal dimuat") +
+        "\nFile: " + (event.filename || "Tidak diketahui") +
+        "\nBaris: " + (event.lineno || "?")
+      );
+    });
+
+    window.addEventListener("unhandledrejection", function(event) {
+      showError(
+        "PROMISE ERROR: " +
+        (event.reason?.stack || event.reason?.message || String(event.reason))
+      );
+    });
+  </script>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
