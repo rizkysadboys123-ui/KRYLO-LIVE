@@ -1,5 +1,5 @@
 import { initAuth } from "./auth-ui.js";
-import { getSession } from "./auth.js";
+import { getSession, logout } from "./auth.js";
 import { startLive } from "./liveClient.js";
 
 const app = document.querySelector("#app");
@@ -51,6 +51,7 @@ button{font:inherit}
     <div><h2>KRYLO LIVE</h2><p>REAL-TIME AI VOICE</p></div>
   </div>
   <div class="status" id="status"><i></i>Belum terhubung</div>
+  <button id="logout" class="btn stop" style="padding:9px 14px">Logout</button>
 </header>
 <section class="hero">
   <div class="tag">NEXT GENERATION AI</div>
@@ -178,6 +179,17 @@ async function startConversation() {
 
 $("start").addEventListener("click", startConversation);
 $("stop").addEventListener("click", stopConversation);
+$("logout").addEventListener("click", async () => {
+  $("logout").disabled = true;
+  try {
+    stopConversation();
+    await logout();
+    location.reload();
+  } catch (error) {
+    $("state").textContent = error.message || "Gagal logout.";
+    $("logout").disabled = false;
+  }
+});
 
 initAuth(() => {
   console.log("KRYLO LIVE: pengguna berhasil login.");
