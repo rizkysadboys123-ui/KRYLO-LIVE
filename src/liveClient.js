@@ -26,6 +26,7 @@ export async function startLive({
 
     onStatus("Membuat sesi KRYLO...");
 
+      const session = await getSession();
 if (!session?.access_token) {
   throw new Error("Silakan login ulang untuk melanjutkan.");
 }
