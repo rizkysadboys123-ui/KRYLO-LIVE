@@ -85,7 +85,7 @@ button{font:inherit}
 <main class="panel">
   <div class="orb-wrap">
   <div class="avatar" id="orb">
-    <img src="/avatar.jpeg" alt="KRYLO Avatar">
+    <img src="/avatar.webp" alt="KRYLO Avatar">
   </div>
 </div>
   <div class="state" id="state">KRYLO siap mendengarkan.</div>
