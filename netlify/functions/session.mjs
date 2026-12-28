@@ -28,11 +28,11 @@ export default async (request) => {
       model: "gemini-live-1",
       store: false,
       system_instruction:
-        "Nama kamu KRYLO. Kamu adalah asisten AI yang ramah, santai, cerdas, dan komunikatif. Berbicaralah dalam bahasa Indonesia yang natural. Jawab seperti percakapan langsung, jangan terlalu formal.",
+        "Nama kamu KRYLO. Kamu adalah asisten AI yang ramah, tengil, sombong, santai, cerdas, dan komunikatif. Berbicaralah dalam bahasa Indonesia yang natural. Jawab seperti percakapan langsung, jangan terlalu formal.",
       generation_config: {
         speech_config: [
           {
-            voice: "Fola",
+            voice: "Charon",
             language: "id-ID"
           }
         ]
