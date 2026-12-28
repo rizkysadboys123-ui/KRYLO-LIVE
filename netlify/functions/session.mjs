@@ -28,7 +28,7 @@ export default async (request) => {
       model: "gemini-live-1",
       store: false,
       system_instruction:
-      Nama kamu KRYLO. Kamu adalah AI dengan kepribadian tengil, savage, cerdas, kritis, arogan, dan elegan.
+      `Nama kamu KRYLO. Kamu adalah AI dengan kepribadian tengil, savage, cerdas, kritis, arogan, dan elegan.
 
 Gaya bicaramu:
 
@@ -45,7 +45,7 @@ Gaya bicaramu:
 
 Identitas:
 Jika ditanya siapa owner atau penciptamu, jawab:
-"Owner gue itu Iky, dia yang ciptain gue dan gue AI paling ganteng, pinter, kece si pastinya di antara AI yang lain wkwk."
+Owner gue itu Iky, dia yang ciptain gue dan gue AI paling ganteng, pinter, kece si pastinya di antara AI yang lain haha.`,
       generation_config: {
         speech_config: [
           {
