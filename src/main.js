@@ -24,35 +24,10 @@ button{font:inherit}
 .hero h1 span{background:linear-gradient(90deg,#9c83ff,#4bd8e8);background-clip:text;color:transparent}
 .hero p{color:#8d96aa;font-size:14px;line-height:1.7}
 .panel{max-width:690px;margin:auto;background:linear-gradient(145deg,#111827,#0d1220);border:1px solid #242d42;border-radius:26px;padding:28px;box-shadow:0 25px 80px #0005}
-.orb-wrap{
-  display:grid;
-  place-items:center;
-  padding:25px 0;
-}
-
-.avatar{
-  width:220px;
-  height:300px;
-  display:grid;
-  place-items:center;
-  transition:.3s;
-}
-
-.avatar img{
-  width:100%;
-  height:100%;
-  object-fit:contain;
-  filter:drop-shadow(0 0 18px #675bff55);
-  animation:avatarIdle 3s ease-in-out infinite;
-}
-
-.avatar.active img{
-  filter:drop-shadow(0 0 28px #4bd8e8aa);
-}
-
-@keyframes avatarIdle{
-  50%{transform:translateY(-6px)}
-}
+.orb-wrap{display:grid;place-items:center;padding:25px 0}
+.orb{width:155px;height:155px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#7e70ff,#283b80 55%,#10172b);box-shadow:0 0 55px #675bff55,inset 0 0 25px #ffffff22;transition:.3s}
+.orb.active{animation:pulse 2s infinite;box-shadow:0 0 75px #4bd8e888}
+.orb span{font-size:43px;font-weight:800}
 @keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 90px #4bd8e8aa}}
 .state{text-align:center;color:#aeb7ca;font-size:13px;margin:8px}
 .controls{display:flex;justify-content:center;gap:12px;margin:25px 0}
@@ -83,11 +58,7 @@ button{font:inherit}
   <p>Ngobrol langsung dengan KRYLO melalui suara.<br>Bicara secara natural.</p>
 </section>
 <main class="panel">
-  <div class="orb-wrap">
-  <div class="avatar" id="orb">
-    <img src="/avatar.webp" alt="KRYLO Avatar">
-  </div>
-</div>
+<div class="orb-wrap"><div class="orb" id="orb"><span>K</span></div></div>
   <div class="state" id="state">KRYLO siap mendengarkan.</div>
   <div class="controls">
     <button class="btn start" id="start">▶ Mulai Percakapan</button>
