@@ -2,6 +2,7 @@ import {
   GoogleGenAI,
   InteractionWebRTCTransport
 } from "@google/genai";
+import { getSession } from "./auth.js";
 
 export async function startLive({
   audioElement,
@@ -25,10 +26,19 @@ export async function startLive({
 
     onStatus("Membuat sesi KRYLO...");
 
-    const response = await fetch(
-      "/.netlify/functions/session",
-      { method: "POST" }
-    );
+if (!session?.access_token) {
+  throw new Error("Silakan login ulang untuk melanjutkan.");
+}
+
+const response = await fetch(
+  "/.netlify/functions/session",
+  {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${session.access_token}`
+    }
+  }
+);
 
     const data = await response.json();
 
