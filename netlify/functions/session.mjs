@@ -13,9 +13,10 @@ export default async (request) => {
   const apiKey = process.env.GEMINI_API_KEY;
   const supabaseUrl = process.env.SUPABASE_URL;
   const supabaseKey = process.env.SUPABASE_ANON_KEY;
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
   const ownerId = process.env.KRYLO_OWNER_ID;
 
-  if (!apiKey || !supabaseUrl || !supabaseKey || !ownerId) {
+  if (!apiKey || !supabaseUrl || !supabaseKey || !ownerId || !serviceRoleKey) {
     return Response.json(
       { error: "Konfigurasi server belum lengkap." },
       { status: 500 }
@@ -51,6 +52,43 @@ export default async (request) => {
 
     const isOwner =
       data.user.id.toLowerCase() === ownerId.trim().toLowerCase();
+
+    if (!isOwner) {
+      const adminSupabase = createClient(supabaseUrl, serviceRoleKey, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false
+        }
+      });
+
+      const { data: security, error: securityError } = await adminSupabase
+        .from("krylo_security")
+        .select("ban_until")
+        .eq("user_id", data.user.id)
+        .maybeSingle();
+
+      if (securityError) {
+        console.error("[KRYLO SECURITY]", securityError);
+        return Response.json(
+          { error: "Pemeriksaan keamanan gagal. Coba lagi nanti." },
+          { status: 503 }
+        );
+      }
+
+      if (security?.ban_until) {
+        const banUntil = new Date(security.ban_until);
+
+        if (!Number.isNaN(banUntil.getTime()) && banUntil.getTime() > Date.now()) {
+          return Response.json(
+            {
+              error: "Akun kamu sedang diblokir sementara.",
+              banUntil: banUntil.toISOString()
+            },
+            { status: 403 }
+          );
+        }
+      }
+    }
 
     const roleInstruction = isOwner
       ? `STATUS AKUN: OWNER TERVERIFIKASI.
@@ -90,7 +128,11 @@ Gaya bicaramu:
             voice: "Charon",
             language: "id-ID"
           }
-        ]
+        ],
+        transcription_config: {
+          language_codes: ["id-ID"],
+          mode: "verbatim"
+        }
       },
       api_version: "v1beta"
     });
