@@ -9,6 +9,7 @@ export async function startLive({
   onStatus,
   onText,
   onUserText,
+  onTextEnd,
   onAudioLevel
 }) {
   let stream;
@@ -127,11 +128,14 @@ const response = await fetch(
           }
 
           if (event.event_type === "output.transcript.start") {
+            const source = event.source || "model";
+
+            if (source === "model") {
+              onTextEnd?.();
+            }
+
             if (event.transcript_id) {
-              transcriptSources.set(
-                event.transcript_id,
-                event.source || "model"
-              );
+              transcriptSources.set(event.transcript_id, source);
             }
           }
 
@@ -163,6 +167,8 @@ const response = await fetch(
             event.event_type === "output.transcript.stop" &&
             event.transcript_id
           ) {
+            const source = transcriptSources.get(event.transcript_id) || "model";
+            if (source === "model") onTextEnd?.();
             transcriptSources.delete(event.transcript_id);
             userTranscripts.delete(event.transcript_id);
           }
