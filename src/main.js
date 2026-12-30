@@ -42,26 +42,13 @@ button{font:inherit}
   box-shadow:0 0 55px #9b65ff99,inset 0 0 30px #8b5cff44;
 }
 
-.orb-wrap{display:grid;place-items:center;padding:18px 0 24px;overflow:hidden}
 
-.avatar-glow{position:absolute;width:75%;height:65%;border-radius:50%;background:#854dff35;filter:blur(65px);animation:glowBreath 4s ease-in-out infinite;transform:scale(calc(1 + var(--voice-level,0)*.2));transition:transform .08s linear,opacity .08s linear;opacity:calc(.55 + var(--voice-level,0)*.45)}
-.orb.speaking .avatar-glow{background:#9b65ff;filter:blur(58px) brightness(calc(1 + var(--voice-level,0)*.7))}
-.orb.speaking .avatar-image{filter:drop-shadow(0 12px calc(28px + var(--voice-level,0)*24px) #8b5cff)}
-
-.orb.active 
-
-
-
-
-
-
-
-
-94%,97%{opacity:0}}
-94%,97%{opacity:1}}
+.orb-wrap{display:grid;place-items:center;padding:18px 0 24px}
+.orb{position:relative;display:grid;place-items:center;width:180px;height:180px}
+.avatar-glow{position:absolute;inset:15%;border-radius:50%;background:#854dff35;filter:blur(45px);pointer-events:none;animation:glowBreath 4s ease-in-out infinite}
 .orb.active .avatar-glow{background:#8b5cff55}
-@keyframes avatarBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
-@keyframes avatarSway{0%,100%{rotate:0deg}35%{rotate:.35deg}70%{rotate:-.3deg}}
+.orb.speaking .avatar-glow{background:#9b65ff;filter:blur(45px) brightness(1.3)}
+.orb.speaking .k-logo{transform:scale(1.05);box-shadow:0 0 55px #9b65ff99,inset 0 0 30px #8b5cff44}
 @keyframes glowBreath{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.08)}}
 .state{text-align:center;color:#aeb7ca;font-size:13px;margin:8px}
 .controls{display:flex;justify-content:center;gap:12px;margin:25px 0}
