@@ -24,23 +24,41 @@ button{font:inherit}
 .hero h1 span{background:linear-gradient(90deg,#9c83ff,#4bd8e8);background-clip:text;color:transparent}
 .hero p{color:#8d96aa;font-size:14px;line-height:1.7}
 .panel{max-width:690px;margin:auto;background:linear-gradient(145deg,#111827,#0d1220);border:1px solid #242d42;border-radius:26px;padding:28px;box-shadow:0 25px 80px #0005}
+
+.k-logo {
+  position:relative; z-index:2;
+  width:150px; height:150px;
+  display:grid; place-items:center;
+  border:2px solid #a78bfa;
+  border-radius:38px;
+  color:#fff; font-size:100px; font-weight:900;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(145deg,#25204a,#10172b);
+  box-shadow:0 0 35px #8b5cff55,inset 0 0 25px #8b5cff22;
+  transition:transform .2s,box-shadow .2s;
+}
+.orb.speaking .k-logo {
+  transform:scale(1.05);
+  box-shadow:0 0 55px #9b65ff99,inset 0 0 30px #8b5cff44;
+}
+
 .orb-wrap{display:grid;place-items:center;padding:18px 0 24px;overflow:hidden}
-.avatar-stage{position:relative;width:min(100%,340px);height:390px;display:grid;place-items:center}
+
 .avatar-glow{position:absolute;width:75%;height:65%;border-radius:50%;background:#854dff35;filter:blur(65px);animation:glowBreath 4s ease-in-out infinite;transform:scale(calc(1 + var(--voice-level,0)*.2));transition:transform .08s linear,opacity .08s linear;opacity:calc(.55 + var(--voice-level,0)*.45)}
 .orb.speaking .avatar-glow{background:#9b65ff;filter:blur(58px) brightness(calc(1 + var(--voice-level,0)*.7))}
 .orb.speaking .avatar-image{filter:drop-shadow(0 12px calc(28px + var(--voice-level,0)*24px) #8b5cff)}
-.avatar-rig{position:relative;z-index:1;width:100%;height:100%;transform-origin:50% 78%;animation:avatarBreath 4s ease-in-out infinite}
-.orb.active .avatar-rig{animation:avatarBreath 3.2s ease-in-out infinite,avatarSway 7s ease-in-out infinite}
-.avatar-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;pointer-events:none}
-.avatar-base{filter:drop-shadow(0 12px 28px #6d42ff45)}
-.avatar-eyes-open{animation:eyesBlinkOpen 5.2s infinite}
-.avatar-eyes-closed{opacity:0;animation:eyesBlinkClosed 5.2s infinite}
-.avatar-brows-up,.avatar-brows-down,.avatar-mouth-open,.avatar-mouth-small{opacity:0;transition:opacity .08s linear}
-.orb.mouth-open .avatar-mouth-open{opacity:1}
-.orb.mouth-small .avatar-mouth-small{opacity:1}
-.orb.mouth-open .avatar-mouth-closed,.orb.mouth-small .avatar-mouth-closed{opacity:0}
-@keyframes eyesBlinkOpen{0%,93%,98%,100%{opacity:1}94%,97%{opacity:0}}
-@keyframes eyesBlinkClosed{0%,93%,98%,100%{opacity:0}94%,97%{opacity:1}}
+
+.orb.active 
+
+
+
+
+
+
+
+
+94%,97%{opacity:0}}
+94%,97%{opacity:1}}
 .orb.active .avatar-glow{background:#8b5cff55}
 @keyframes avatarBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.012)}}
 @keyframes avatarSway{0%,100%{rotate:0deg}35%{rotate:.35deg}70%{rotate:-.3deg}}
@@ -58,7 +76,7 @@ button{font:inherit}
 .msg{padding:9px 12px;background:#171f31;border-radius:12px;margin:8px 0;overflow-wrap:anywhere}
 .msg b{color:#8d9aff}
 .note{text-align:center;color:#626e86;font-size:11px;margin-top:20px;line-height:1.6}
-@media(max-width:600px){.shell{padding:17px}.hero{margin:55px auto 25px}.panel{padding:20px 15px}.avatar-stage{height:340px}.controls{flex-direction:column}.btn{width:100%}}
+@media(max-width:600px){.shell{padding:17px}.hero{margin:55px auto 25px}.panel{padding:20px 15px}.controls{flex-direction:column}.btn{width:100%}}
 </style>
 <div class="shell">
 <header class="top">
@@ -75,17 +93,12 @@ button{font:inherit}
   <p>Ngobrol langsung dengan KRYLO melalui suara.<br>Bicara secara natural.</p>
 </section>
 <main class="panel">
-<div class="orb-wrap"><div class="orb avatar-stage" id="orb"><div class="avatar-glow"></div><div class="avatar-rig" aria-label="KRYLO LIVE Avatar">
-<img class="avatar-layer avatar-base" src="/avatar-parts/body/avatar-base-clean.png" alt="KRYLO LIVE Avatar">
-<img class="avatar-layer avatar-eyes-open" src="/avatar-parts/eyes/eyes-open.png" alt="">
-<img class="avatar-layer avatar-eyes-closed" src="/avatar-parts/eyes/eyes-closed.png" alt="">
-<img class="avatar-layer avatar-brows-normal" src="/avatar-parts/brows/brows-normal.png" alt="">
-<img class="avatar-layer avatar-brows-up" src="/avatar-parts/brows/brows-up.png" alt="">
-<img class="avatar-layer avatar-brows-down" src="/avatar-parts/brows/brows-down.png" alt="">
-<img class="avatar-layer avatar-mouth-closed" src="/avatar-parts/mouth/mouth-closed.png" alt="">
-<img class="avatar-layer avatar-mouth-small" src="/avatar-parts/mouth/mouth-small.png" alt="">
-<img class="avatar-layer avatar-mouth-open" src="/avatar-parts/mouth/mouth-open.png" alt="">
-</div></div></div>
+<div class="orb-wrap">
+  <div class="orb" id="orb">
+    <div class="avatar-glow"></div>
+    <div class="k-logo">K</div>
+  </div>
+</div>
   <div class="state" id="state">KRYLO siap mendengarkan.</div>
   <div class="controls">
     <button class="btn start" id="start">▶ Mulai Percakapan</button>
@@ -207,6 +220,10 @@ async function startConversation() {
 
         const box = $("messages");
         requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+      },
+
+      onTextEnd: () => {
+        currentAIMessage = null;
       }
     });
 
